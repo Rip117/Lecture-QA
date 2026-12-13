@@ -1,4 +1,4 @@
-[readme.md](https://github.com/user-attachments/files/36293983/readme.md)
+
 # Lecture-QA: RAG Teaching Assistant
 
 A Retrieval-Augmented Generation (RAG) system that answers student questions over video lectures and points to the exact video and timestamp where a topic is taught. Everything runs locally with open-source models, so no paid API is needed.
