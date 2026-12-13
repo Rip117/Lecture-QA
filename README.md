@@ -29,10 +29,10 @@ An NVIDIA GPU (CUDA) is optional. Whisper uses it automatically if available and
 ```
 .
 ├── video_to_mp3.py       # Step 2: videos/  -> audios/
-├── create_chunks.py      # Step 3: audios/  -> jsons/
+├── transcribe_audio.py      # Step 3: audios/  -> jsons/
 ├── mergeChunks.py        # Step 4 (optional): jsons/ -> new_jsons/
-├── read_chunks.py        # Step 5: jsons/   -> embeddings.joblib
-├── process_incoming.py   # Step 6: ask questions
+├── create_embeddings.py        # Step 5: jsons/   -> embeddings.joblib
+├── ask_questions.py   # Step 6: ask questions
 └── .gitignore
 ```
 
@@ -64,7 +64,7 @@ This runs FFmpeg on every file in `videos/` and writes `<number>_<title>.mp3` fi
 ### Step 3 - Transcribe audio to timestamped JSON
 
 ```bash
-python create_chunks.py
+python transcribe_audio.py
 ```
 
 This transcribes every mp3 in `audios/` with the Whisper `medium` model and saves one JSON file per lecture in `jsons/`. Each segment keeps its lecture number, title, start time, end time and text.
@@ -84,7 +84,7 @@ Whisper segments are short. This script merges every 5 consecutive segments into
 Make sure Ollama is running (`ollama serve`), then:
 
 ```bash
-python read_chunks.py
+python create_embeddings.py
 ```
 
 This embeds every chunk with BGE-M3 through Ollama and saves everything as a DataFrame in `embeddings.joblib`.
@@ -92,18 +92,18 @@ This embeds every chunk with BGE-M3 through Ollama and saves everything as a Dat
 ### Step 6 - Ask questions
 
 ```bash
-python process_incoming.py
+python ask_questions.py
 ```
 
 Enter a question when prompted. The script embeds the question, finds the 7 most similar chunks by cosine similarity, and sends them to Llama 3.2 along with your question. The answer names the relevant video(s) and timestamps. It is printed on screen and also saved to `response.txt`, and the full prompt is saved to `prompt.txt`.
 
-The prompt in `process_incoming.py` currently says the course is *Compiler Designing*. Edit that line to match your own course.
+The prompt in `ask_questions.py` currently says the course is *Compiler Designing*. Edit that line to match your own course.
 
 ## Troubleshooting
 
 - **"Ollama is not reachable at http://localhost:11434"**: start it with `ollama serve`.
 - **FFmpeg errors in Step 2**: check that `ffmpeg` runs in your terminal and that the `audios/` folder exists.
-- **Slow answers**: generation with Llama 3.2 is slow on a laptop GPU or CPU. Reducing `top_results` in `process_incoming.py` shortens the prompt.
+- **Slow answers**: generation with Llama 3.2 is slow on a laptop GPU or CPU. Reducing `top_results` in `ask_questions.py` shortens the prompt.
 
 ## Planned work
 
