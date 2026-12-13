@@ -45,7 +45,7 @@ def create_embedding(text_list):
 # a = create_embedding("Hello, world!i am debankan")
 # print(a)
 
-jsons=os.listdir("jsons")    ##list all the json files in the jsons folder
+jsons=os.listdir("new_jsons")    ##list all the json files in the jsons folder
 # print(jsons) 
 my_dicts=[]
 chunk_id=0
@@ -53,7 +53,7 @@ chunk_id=0
 
 
 for json_file in jsons :
-    with open(f"jsons/{json_file}", "r") as f:
+    with open(f"new_jsons/{json_file}", "r") as f:
         content=json.load(f)
     print(f"creating embeddings for {json_file}")   
     embeddings=create_embedding([c['text'] for c in content['chunks']]) ##listed all the embeddings and passed in create_embedding function
