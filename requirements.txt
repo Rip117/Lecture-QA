@@ -1,0 +1,26 @@
+# Lecture-QA: RAG Teaching Assistant
+# Python 3.9+ required
+# Install with:  pip install -r requirements.txt
+#
+# This file lists every Python package the project needs, including the
+# ones Whisper and scikit-learn pull in, so nothing else has to be consulted.
+
+# --- Speech-to-text (create_chunks.py, video_to_mp3.py) ---
+openai-whisper
+torch
+numba
+tqdm
+more-itertools
+tiktoken
+triton; platform_machine == "x86_64" and sys_platform == "linux"
+
+# --- Embeddings table, retrieval and persistence (read_chunks.py, process_incoming.py) ---
+pandas
+numpy
+scipy
+scikit-learn
+joblib
+threadpoolctl
+
+# --- Ollama HTTP API calls for BGE-M3 and Llama 3.2 ---
+requests
