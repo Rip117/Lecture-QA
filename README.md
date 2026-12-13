@@ -31,7 +31,7 @@ An NVIDIA GPU (CUDA) is optional. Whisper uses it automatically if available and
 ├── video_to_mp3.py       # Step 2: videos/  -> audios/
 ├── transcribe_audio.py      # Step 3: audios/  -> jsons/
 ├── mergeChunks.py        # Step 4 (optional): jsons/ -> new_jsons/
-├── create_embeddings.py        # Step 5: jsons/   -> embeddings.joblib
+├── create_embeddings.py        # Step 5: new_jsons/   -> embeddings.joblib
 ├── ask_questions.py   # Step 6: ask questions
 └── .gitignore
 ```
